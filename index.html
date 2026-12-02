@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Last Signal — AR Exhibit</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0d0a0b; color: #f1e5d8; font-family: "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+button, a { font: 700 0.85rem "SF Mono", "Menlo", "Courier New", monospace; letter-spacing: 0.04em; }
+button { padding: 0.88rem 1.15rem; color: #0d0a0b; background: #ff725b; border: 0; cursor: pointer; transition: opacity 0.15s ease; }
+button:hover { opacity: 0.9; }
+button.secondary { background: #1e1516; color: #f8dfd6; border: 1px solid #8c605a; }
+button:focus-visible, a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+a { color: #ffc4b7; text-underline-offset: 4px; }
+#intro {
+  min-height: 100svh;
+  max-width: 68rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+#intro img {
+  width: 100%;
+  max-height: 84vh;
+  object-fit: contain;
+  border: 1px solid #3c2b29;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+header { font: 700 0.8rem "SF Mono", "Menlo", monospace; letter-spacing: 0.15em; color: #ff8a74; }
+h1 { font-size: clamp(3rem, 8.5vw, 6.4rem); line-height: 0.86; letter-spacing: -0.06em; margin: 1.3rem 0; }
+h1 span { color: #ff725b; }
+p { line-height: 1.55; color: #ead3ca; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.6rem 0; }
+.meta-note { font: 500 0.76rem/1.5 "SF Mono", "Menlo", monospace; color: #9c817a; margin-top: 1.4rem; }
+#viewer { position: fixed; inset: 0; background: #0d0a0b; overflow: hidden; }
+#camera { position: absolute; inset: 0; overflow: hidden; }
+#camera canvas { position: absolute; inset: 0; z-index: 1; }
+#camera video { z-index: 0 !important; }
+#flat { position: absolute; inset: 3.6rem 0 4.8rem; display: flex; align-items: center; justify-content: center; padding: 0.25rem; }
+#flat[hidden], #viewer[hidden], #intro[hidden], button[hidden] { display: none; }
+#flat canvas {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100svh - 8.8rem);
+  width: auto;
+  height: 100%;
+  aspect-ratio: 620 / 877;
+  background: center / 100% 100% url('poster-display.jpg');
+  cursor: pointer;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+}
+#status {
+  position: absolute;
+  left: 50%;
+  top: max(0.75rem, env(safe-area-inset-top));
+  transform: translateX(-50%);
+  max-width: 92%;
+  z-index: 2;
+  padding: 0.55rem 0.9rem;
+  margin: 0;
+  text-align: center;
+  background: rgba(18, 12, 12, 0.92);
+  color: #ffe6dc;
+  border: 1px solid #8a5955;
+  font: 700 0.8rem/1.35 "SF Mono", "Menlo", monospace;
+}
+.toolbar {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+}
+@media (max-width: 640px) {
+  #intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  #intro img { max-height: 52vh; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<main id="intro">
+  <div>
+    <header>MUSEUM OF LOST MEDIA / EXHIBIT 014</header>
+    <h1>THE LAST <span>SIGNAL</span></h1>
+    <p>Point your camera at the printed A4 poster. When the signal returns, touch any drifting memory photograph to recover a trace of its voice archive.</p>
+    <div class="actions">
+      <button id="scan">Scan the poster</button>
+      <button id="preview" class="secondary">Preview without camera</button>
+    </div>
+    <a href="poster.html?qr=qr.png">Open the A4 poster study</a>
+    <p id="error" role="alert"></p>
+    <p class="meta-note">CUIYANYIN / 0390642 &middot; Taylor&apos;s University &middot; COM64304 Innovative Media</p>
+  </div>
+  <img src="poster-display.jpg" alt="The Last Signal A4 poster featuring an excavated smartphone in a museum glass case">
+</main>
+<section id="viewer" aria-label="Exhibit viewer" hidden>
+  <div id="camera"></div>
+  <div id="flat" hidden><canvas id="overlay" width="1240" height="1754"></canvas></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="toolbar">
+    <button class="secondary" id="back">Exit</button>
+    <button class="secondary" id="mute" aria-pressed="false">Mute</button>
+    <button id="replay" hidden>Re-run recovery</button>
+  </div>
+</section>
+<script src="exhibit.js" type="module"></script>
+</body>
+</html>

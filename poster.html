@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Last Signal — A4 Poster</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #1a1516; color: #eee4d7; font-family: "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  padding: 11mm 12mm;
+  background: #0d0a0b;
+  overflow: hidden;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+header, footer, .meta, .label {
+  font: 700 9pt "SF Mono", "Menlo", "Courier New", monospace;
+  letter-spacing: 0.13em;
+}
+header {
+  border-bottom: 1px solid #806562;
+  padding-bottom: 3mm;
+  display: flex;
+  justify-content: space-between;
+  color: #e8d8cd;
+}
+h1 {
+  font: 800 64pt/0.84 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.055em;
+  margin: 6.5mm 0 3mm;
+  color: #f6ede4;
+}
+h1 span { color: #f25945; }
+p { margin: 0; }
+.tagline {
+  font: 700 10.8pt "SF Mono", "Menlo", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  color: #e6d5c8;
+}
+figure {
+  position: relative;
+  margin: 5mm 0 4.5mm;
+  height: 149mm;
+  border: 1px solid #795c58;
+  background: #0e1011;
+}
+canvas { display: block; width: 100%; height: 100%; }
+.label {
+  position: absolute;
+  left: 4mm;
+  top: 4mm;
+  color: #ff8b76;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+figcaption {
+  position: absolute;
+  right: 4mm;
+  bottom: 4mm;
+  font: 600 8.5pt/1.35 "SF Mono", "Menlo", "Courier New", monospace;
+  letter-spacing: 0.08em;
+  color: #e9bcae;
+  text-align: right;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 31mm;
+  gap: 6mm;
+  align-items: start;
+  border-top: 1px solid #806562;
+  padding-top: 3.5mm;
+}
+.bottom h2 {
+  font: 700 14.5pt "Helvetica Neue", Arial, sans-serif;
+  margin: 0 0 2.2mm;
+  color: #ff795f;
+  letter-spacing: 0.01em;
+}
+.bottom p {
+  font: 400 10pt/1.36 "Helvetica Neue", Arial, sans-serif;
+  max-width: 132mm;
+  color: #e6d6cb;
+}
+.bottom .scan-hint {
+  margin-top: 2.2mm;
+  font: 600 7.6pt "SF Mono", "Menlo", "Courier New", monospace;
+  letter-spacing: 0.09em;
+  color: #b8988e;
+  text-transform: uppercase;
+}
+.qr {
+  border: 1px solid #ab766d;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 700 7.5pt "SF Mono", monospace;
+  color: #1a1212;
+  width: 30mm;
+  height: 30mm;
+  padding: 1.4mm;
+}
+.qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  display: block;
+}
+footer {
+  position: absolute;
+  bottom: 8mm;
+  left: 12mm;
+  right: 12mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8mm;
+  border-top: 1px solid #806562;
+  padding-top: 2.8mm;
+  font-size: 7.6pt;
+}
+footer .identity {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+  letter-spacing: 0.09em;
+  color: #d8c2b7;
+}
+footer .identity strong {
+  font: 700 10pt "SF Mono", "Menlo", "Courier New", monospace;
+  color: #ffe8de;
+  letter-spacing: 0.11em;
+}
+footer .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 1.8mm 3mm;
+  border: 1px solid #c9b0a8;
+  border-radius: 1px;
+}
+footer .brand img {
+  display: block;
+  height: 10.5mm;
+  width: auto;
+  max-width: 48mm;
+  object-fit: contain;
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>FUTURE RELICS</span><span>MUSEUM OF LOST MEDIA / 014</span></header>
+<h1>THE LAST <span>SIGNAL</span></h1>
+<p class="tagline">A MESSAGE FROM A WORLD THAT DISAPPEARED.</p>
+<figure>
+  <canvas width="3000" height="2480" aria-label="An excavated smartphone inside a museum glass case"></canvas>
+  <span class="label">FIG. 01 / RECOVERED HANDSET</span>
+  <figcaption>CONDITION: FRAGMENTARY<br>SIGNAL: INTERMITTENT</figcaption>
+</figure>
+<section class="bottom">
+  <div>
+    <h2>Scan to recover its lost digital signal.</h2>
+    <p>Recovered beneath the ruins of a relay station, this handheld device held thousands of photographs and messages. The screen is fractured. Somewhere inside, a few fragments still respond.</p>
+    <p class="scan-hint">WEBAR EXPERIENCE · POINT CAMERA AT QR TO LAUNCH</p>
+  </div>
+  <div class="qr" id="qr">QR RESERVED<br>FOR PUBLISHED AR</div>
+</section>
+<footer>
+  <div class="identity">
+    <strong>CUIYANYIN / 0390642</strong>
+    <span>TAYLOR&apos;S UNIVERSITY &middot; INNOVATIVE MEDIA</span>
+  </div>
+  <div class="brand">
+    <img src="brand/taylors-logo-footer.png" alt="Taylor's University logo">
+  </div>
+</footer>
+</main>
+<script type="module" src="poster-art.js"></script>
+<script>
+const qr = new URL(location.href).searchParams.get('qr');
+if (qr) {
+  const image = new Image();
+  image.alt = 'Scan to open the AR experience';
+  image.src = qr;
+  document.querySelector('#qr').replaceChildren(image);
+}
+</script>
+</body>
+</html>
